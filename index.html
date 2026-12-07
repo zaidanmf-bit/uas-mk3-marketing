@@ -268,6 +268,50 @@ table.mx{width:100%;border-collapse:collapse;background:var(--pan);border:1px so
 @media(max-width:760px){.router{grid-template-columns:repeat(2,minmax(0,1fr))}.p4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.fbr{margin-left:12px;padding-left:10px;grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+/* Alur berpikir: model MK 2 (kartu jembatan keledai, kamus kata kunci, latihan cepat) */
+#v-alur{--brt:light-dark(#b3301a,#f07a62)}
+#v-alur .jkwrap{margin-top:34px}
+#v-alur .jkhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#v-alur .jkhead button{min-height:44px;padding:9px 14px;border:1px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+#v-alur .jkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+#v-alur .jkh{grid-column:1/-1;margin-top:16px;padding-bottom:6px;border-bottom:3px solid var(--br);font-weight:800;font-size:17px}
+#v-alur .jk{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:16px;cursor:pointer;line-height:1.55;font:inherit;color:var(--ink);margin:0}
+#v-alur .jk>b{font-size:19px;line-height:1.35}
+#v-alur .jm{display:block;margin-top:10px;font-size:16px}
+#v-alur .jm>span{display:block}
+#v-alur .ju{font-size:13px;font-weight:800;color:var(--brt);margin-bottom:8px}
+#v-alur .jp{position:relative;padding-left:16px;margin-top:6px}
+#v-alur .jp::before{content:"•";position:absolute;left:2px}
+#v-alur .jr{margin-top:12px;padding:9px 12px;border-radius:8px;background:var(--bg);font-weight:700;overflow-x:auto}
+#v-alur .jkgrid.test .jm{display:none}#v-alur .jkgrid.test .jk.open .jm{display:block}
+#v-alur .jkgrid.test .jk::after{content:"Ketuk untuk membuka";display:block;font-size:12px;color:var(--brt);margin-top:4px}
+#v-alur .jkgrid.test .jk.open::after{display:none}
+#v-alur table.kk{width:100%;border-collapse:collapse;background:var(--pan);font-size:15px;line-height:1.55;margin-top:6px}
+#v-alur .kk th{background:var(--ink);color:var(--bg);text-align:left;padding:8px 12px;font-size:14px;border:1px solid var(--ink)}
+#v-alur .kk td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+#v-alur .kk tr.kg td{background:var(--br);color:#fff;font-weight:800}
+#v-alur .kc{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:20px;background:var(--brs);color:var(--brt);font-weight:700;font-size:14px}
+#v-alur .steps{margin:8px 0;padding-left:1.3em}#v-alur .steps li{margin:6px 0}
+#v-alur .drill details{background:var(--pan);border:1px solid var(--line);border-radius:10px;margin-top:8px;padding:0 14px}
+#v-alur .drill summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:48px;display:flex;gap:10px;align-items:flex-start;list-style:none;font-size:16px}
+#v-alur .drill summary::-webkit-details-marker{display:none}
+#v-alur .drill summary .dn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px;margin:0}
+#v-alur .drill .ans2{padding:0 0 12px 36px;font-size:15px}
+#v-alur .drill .ans2 b{color:var(--ink)}
+#v-alur .out code{font-family:inherit;font-weight:700;font-size:15px;padding:8px 10px;border-radius:8px}
+@media(max-width:760px){
+ #v-alur table.kk,#v-alur .kk tbody{display:block;border:0;background:none;font-size:16px}
+ #v-alur .kk tr{display:block;margin-bottom:12px;padding:12px 14px;background:var(--pan);border:1px solid var(--line);border-radius:12px}
+ #v-alur .kk tr:first-child{display:none}
+ #v-alur .kk td{display:block;border:0;padding:0}
+ #v-alur .kk td:nth-child(2){margin:4px 0 10px}
+ #v-alur .kk td:nth-child(2)::before{content:"Yang dilakukan";display:block;font-size:12px;font-weight:800;color:var(--mut)}
+ #v-alur .kk td:nth-child(3){padding:8px 10px;border-radius:8px;background:var(--bg);overflow-x:auto}
+ #v-alur .kk tr.kg{margin:22px 0 10px;padding:0;border:0;background:none}
+ #v-alur .kk tr.kg td{border-radius:8px;padding:8px 12px}
+}
+</style>
 <section class="view" id="v-alur"><div class="wrap">
  <h2>Alur berpikir: baca soal, jawab pertanyaan, temukan alatnya</h2>
  <p class="mut">Jangan mulai dari hafalan. Mulai dari pertanyaan: soal ini ada di minggu mana, lalu ikuti pertanyaan bernomor sampai ketemu konsep atau rumusnya.</p>
@@ -276,20 +320,47 @@ table.mx{width:100%;border-collapse:collapse;background:var(--pan);border:1px so
  <div id="flow"></div>
  <p class="small mut" style="margin-top:12px">Flowchart ini ringkas, untuk memilih alat. Penjelasan lengkap tiap konsep ada di tab <a href="#materi">Materi</a>.</p>
 
- <div class="jk">
+ <div class="jkwrap">
   <div class="jkhead"><h2>Jembatan keledai</h2><button type="button" id="jkt">Mode tes hafalan</button></div>
   <p class="mut small">Ketuk kartu untuk membuka isinya. Mode tes menutup semua isi supaya kamu menebak dulu. Singkatan di sini dibuat khusus untuk membantu hafalan dan tidak ada di slide. Saat ujian, tulis istilah aslinya.</p>
   <div class="jkgrid" id="jkgrid"></div>
  </div>
 
+ <h2 style="margin-top:34px">Kamus kata kunci soal</h2>
+ <p class="mut small">Banyak jawaban salah di ujian berasal dari alat yang keliru dipilih. Cocokkan kata kunci di soal dengan tabel ini, lalu buka penjelasannya di tab <a href="#materi">Materi</a>.</p>
+ <div class="scroll"><table class="kk"><tr><th>Kata kunci di soal</th><th>Yang dilakukan</th><th>Alat atau rumus</th></tr>
+ <tr class="kg"><td colspan="3">W08 · Services</td></tr>
+ <tr><td><span class="kc">tidak bisa disimpan</span><span class="kc">kursi kosong</span><span class="kc">jam sepi</span></td><td>Perishability: kelola permintaan dan kapasitas</td><td>Lima ciri jasa</td></tr>
+ <tr><td><span class="kc">standar tidak dijalankan</span><span class="kc">janji iklan</span><span class="kc">tidak tahu kebutuhan</span></td><td>Cari titik rantai yang putus</td><td>Gaps Model, gap 1 sampai 4</td></tr>
+ <tr><td><span class="kc">sulit dinilai</span><span class="kc">sesudah dirawat</span></td><td>Atribut credence: tampilkan tanda yang bisa dilihat pelanggan</td><td>Search, experience, credence</td></tr>
+ <tr class="kg"><td colspan="3">W10 · Price</td></tr>
+ <tr><td><span class="kc">unit cost</span><span class="kc">markup</span><span class="kc">return on sales</span></td><td>Hitung unit cost, lalu bagi dengan (1 − return)</td><td>Harga = unit cost ÷ (1 − return)</td></tr>
+ <tr><td><span class="kc">fixed cost</span><span class="kc">break-even</span><span class="kc">unit impas</span></td><td>Bagi fixed cost dengan kontribusi per unit</td><td>Unit impas = f ÷ (p − v)</td></tr>
+ <tr><td><span class="kc">target laba</span><span class="kc">target return</span></td><td>Tambahkan target laba ke fixed cost</td><td>Unit = (f + target) ÷ (p − v)</td></tr>
+ <tr><td><span class="kc">persepsi nilai</span><span class="kc">willingness to pay</span></td><td>Tentukan harga dari nilai di mata pelanggan</td><td>Customer value-based pricing</td></tr>
+ <tr><td><span class="kc">freemium</span><span class="kc">pengguna gratis</span></td><td>Bebankan biaya pengguna gratis ke pengguna yang membayar</td><td>Biaya pembayar + ((1 − c) ÷ c) × biaya pengguna gratis</td></tr>
+ <tr class="kg"><td colspan="3">W11 · Place dan Digital</td></tr>
+ <tr><td><span class="kc">perantara</span><span class="kc">distributor</span><span class="kc">jumlah kontak</span></td><td>Hitung kontak tanpa dan dengan perantara</td><td>Tanpa: produsen × pelanggan. Dengan: produsen + pelanggan</td></tr>
+ <tr><td><span class="kc">semua outlet</span><span class="kc">dealer terpilih</span></td><td>Tentukan intensitas distribusi</td><td>Intensive, selective, exclusive</td></tr>
+ <tr><td><span class="kc">pengunjung</span><span class="kc">bounce</span><span class="kc">lead</span></td><td>Hitung funnel tahap demi tahap</td><td>Leads = pengunjung × (1 − bounce) × konversi</td></tr>
+ <tr><td><span class="kc">riwayat pembelian</span><span class="kc">terintegrasi</span></td><td>Bedakan multi-channel dan omni-channel</td><td>Omni = terintegrasi dan simultan</td></tr>
+ <tr class="kg"><td colspan="3">W12 · Promotion (IMC)</td></tr>
+ <tr><td><span class="kc">perhatian</span><span class="kc">minat</span><span class="kc">keinginan</span><span class="kc">tindakan</span></td><td>Susun pesan berurutan</td><td>AIDA</td></tr>
+ <tr><td><span class="kc">anggaran</span><span class="kc">tujuan dan tugas</span></td><td>Hitung biaya tiap tugas yang dibutuhkan untuk tujuan</td><td>Objective and task method</td></tr>
+ <tr><td><span class="kc">perantara</span><span class="kc">konsumen menuntut toko</span></td><td>Tentukan arah dorongan promosi</td><td>Push lewat perantara, pull lewat konsumen</td></tr>
+ <tr><td><span class="kc">penjualan naik saat kampanye</span><span class="kc">efek iklan</span></td><td>Cek baseline dan pembanding sebelum menyimpulkan</td><td>Measurement (5M)</td></tr>
+ <tr class="kg"><td colspan="3">W13 · Branding</td></tr>
+ <tr><td><span class="kc">mudah diingat</span><span class="kc">bermakna</span><span class="kc">bisa dilindungi</span></td><td>Nilai brand element dengan enam kriteria</td><td>3 membangun, 3 bertahan</td></tr>
+ <tr><td><span class="kc">rasa baru</span><span class="kc">varian baru</span></td><td>Merek lama dipakai di kategori yang sama</td><td>Line extension</td></tr>
+ <tr><td><span class="kc">satu nama</span><span class="kc">merek terpisah</span></td><td>Pilih arsitektur merek</td><td>Branded house vs house of brands</td></tr>
+ <tr><td><span class="kc">kesadaran</span><span class="kc">loyal</span><span class="kc">komunitas</span></td><td>Tempatkan di tingkat piramida yang tepat</td><td>Salience sampai resonance</td></tr>
+ </table></div>
+
  <h2 style="margin-top:34px">Sebelum menjawab soal kasus: cek 4C</h2>
- <p class="mut small">Empat pertanyaan yang berlaku untuk hampir semua soal kasus pemasaran. Ini rangkuman benang merah, bukan istilah dari slide.</p>
- <div class="p4">
-  <div><b>C1</b><strong>Customer</strong><span>Siapa pelanggannya dan apa yang ia nilai? (nilai di mata pelanggan, kebutuhan saluran, audiens, brand knowledge)</span></div>
-  <div><b>C2</b><strong>Cost dan Cash</strong><span>Berapa biayanya dan siapa membayar? (lantai harga, biaya saluran, anggaran, biaya merek)</span></div>
-  <div><b>C3</b><strong>Consistency</strong><span>Apakah semua titik kontak konsisten? (bauran, omni-channel, IMC, brand reinforcement)</span></div>
-  <div><b>C4</b><strong>Count</strong><span>Apa yang diukur dan apa basisnya? (break-even, funnel, communication impact, brand audit dan tracking)</span></div>
- </div>
+ <p class="mut small">Empat pertanyaan yang berlaku untuk hampir semua soal kasus pemasaran. Ini rangkuman benang merah dan tidak ada di slide.</p>
+ <ol class="steps"><li><b>C1 Customer</b>: Siapa pelanggannya dan apa yang ia nilai? (nilai di mata pelanggan, kebutuhan saluran, audiens, brand knowledge)</li><li><b>C2 Cost dan Cash</b>: Berapa biayanya dan siapa yang membayar? (lantai harga, biaya saluran, anggaran, biaya merek)</li><li><b>C3 Consistency</b>: Apakah semua titik kontak konsisten? (bauran, omni-channel, IMC, brand reinforcement)</li><li><b>C4 Count</b>: Apa yang diukur dan apa basisnya? (break-even, funnel, communication impact, brand audit dan tracking)</li></ol>
+ <h2 style="margin-top:34px">Urutan mengerjakan soal kasus</h2>
+ <ol class="steps"><li>Garis bawahi angka dan fakta kunci di soal, lalu tentukan minggunya lewat flowchart di atas.</li><li>Sebut framework yang dipakai beserta alasannya.</li><li>Terapkan pada data kasus. Jika ada hitungan, tulis rumus, masukkan angka, lalu tulis hasil antaranya.</li><li>Tutup tiap sub-soal dengan satu kalimat keputusan atau rekomendasi.</li></ol>
 
  <h2 style="margin-top:34px">Latihan cepat: soal ini pakai apa?</h2>
  <p class="mut small">Baca situasinya, tebak konsepnya dalam hati, lalu buka jawabannya.</p>
@@ -785,38 +856,41 @@ const FLOWS=[
 const FX={"Markup price": ["Harga jual yang menutup biaya per unit dan menyisakan laba sebesar persentase tertentu dari harga jual.", [["v", "variable cost: biaya yang ikut naik tiap unit"], ["f", "fixed cost: biaya tetap total"], ["q", "perkiraan jumlah unit terjual"], ["unit cost", "biaya total per unit (v ditambah jatah fixed cost)"], ["return", "laba yang diinginkan sebagai bagian dari harga jual, misalnya 20% ditulis 0,20"]]], "Break-even units": ["Jumlah unit minimum yang harus terjual agar tidak rugi dan tidak untung.", [["f", "fixed cost total"], ["p", "harga jual per unit"], ["v", "variable cost per unit"], ["p − v", "kontribusi: sisa tiap unit untuk menutup fixed cost"]]], "Units for target return": ["Jumlah unit yang harus terjual untuk menutup fixed cost sekaligus mencapai laba sasaran.", [["f", "fixed cost total"], ["target", "laba yang ingin dicapai dalam rupiah atau dolar"], ["p", "harga jual per unit"], ["v", "variable cost per unit"], ["p − v", "kontribusi per unit"]]], "Tabel profit": ["Pendapatan dan biaya pada tiap pilihan harga. Profit = revenue − cost, lalu pilih yang tertinggi.", [["p", "harga jual per unit"], ["d", "jumlah yang diminta pada harga itu"], ["f", "fixed cost total"], ["v", "variable cost per unit"], ["×", "dikali"]]], "Direct vs indirect": ["Rumus m × c dan m + c menunjukkan jumlah kontak yang harus dikelola tanpa dan dengan satu distributor.", [["m", "jumlah produsen (manufacturer)"], ["c", "jumlah pelanggan (customer)"], ["m × c", "tanpa distributor: tiap produsen menghubungi tiap pelanggan (3 × 3 = 9)"], ["m + c", "dengan distributor: semua cukup lewat satu titik (3 + 3 = 6)"]]], "Funnel dengan persentase": ["Berapa orang yang tersisa di tiap tahap, dari yang terjangkau sampai membeli. Tahap dengan penurunan terbesar adalah kandidat perbaikan.", [["reach", "jumlah orang yang terjangkau"], ["CTR", "click-through rate: persentase yang mengklik. Visitors = reach × CTR"], ["bounce rate", "persentase pengunjung yang langsung pergi. Readers = visitors − (visitors × bounce rate)"], ["% lead", "bagian readers yang meninggalkan kontak. Leads = readers × % lead"], ["% prospek", "Prospects = leads × % prospek"], ["% konversi", "Sales = prospects × % konversi"], ["% repeat, % advocate", "bagian pembeli yang membeli lagi atau merekomendasikan"]]]};
 const fxHtml=t=>{const x=FX[t];return x?'<div class="fx"><p><b>Menunjukkan:</b> '+x[0]+'</p><p><b>Notasi:</b></p><ul>'+x[1].map(y=>'<li><i>'+y[0]+'</i> : '+y[1]+'</li>').join('')+'</ul></div>':''};
 const router=document.getElementById('router'),flowEl=document.getElementById('flow');
-router.innerHTML=FLOWS.map(f=>'<button type="button" data-w="'+f.wk+'"><b>'+f.wk+'</b><span>'+f.title+'</span></button>').join('');
+const ASK={"W08": "Ciri jasa, bauran 7P, atau gap layanan?", "W10": "Strategi harga atau hitungan harga?", "W11": "Desain saluran atau pemasaran digital?", "W12": "Pesan, anggaran, atau strategi promosi?", "W13": "Membangun, memperluas, atau mengatur merek?"};
+router.innerHTML=FLOWS.map(f=>'<button type="button" data-w="'+f.wk+'"><b>'+f.wk+' · '+f.title+'</b><span>'+(ASK[f.wk]||'')+'</span></button>').join('');
 function drawFlow(w){const F=FLOWS.find(x=>x.wk===w);router.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===w));
- flowEl.innerHTML=F.nodes.map((n,i)=>'<div class="fnode"><div class="fq"><span class="n">'+(i+1)+'</span>'+n.q+'</div><div class="fbr">'+n.br.map(b=>{const o=b[1];return '<div class="br"><div class="ans">'+b[0]+'</div><div class="out'+(o.go?' go':'')+'"><b>'+o.t+'</b><code>'+o.c+'</code>'+fxHtml(o.t)+'<small>'+o.s+'</small></div></div>'}).join('')+'</div></div>').join('')}
+ flowEl.innerHTML='<h3 style="margin-top:22px">'+F.wk+' · '+F.title+'</h3>'+F.nodes.map((n,i)=>'<div class="fnode"><div class="fq"><span class="n">'+(i+1)+'</span>'+n.q+'</div><div class="fbr">'+n.br.map(b=>{const o=b[1];return '<div class="br"><div class="ans">'+b[0]+'</div><div class="out'+(o.go?' go':'')+'"><b>'+o.t+'</b><code>'+o.c+'</code>'+fxHtml(o.t)+'<small>'+o.s+'</small></div></div>'}).join('')+'</div></div>').join('')}
 router.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawFlow(b.dataset.w)});
 drawFlow('W10');
 
 /* ---------- jembatan keledai ---------- */
-const JK=[
-['W08','IHIP-N','Intangibility, Heterogeneity, Inseparability, Perishability, Non-ownership: lima ciri jasa.'],
-['W08','4P + 3P','Product, Price, Place, Promotion ditambah Process, Physical environment, People.'],
-['W08','Dengar, Rancang, Sampaikan, Janjikan','Gap 1 listening, Gap 2 design, Gap 3 delivery, Gap 4 communications.'],
-['W08','Cek, Coba, Percaya','Search dicek sebelum beli, experience dirasakan dengan mencoba, credence tinggal dipercaya.'],
-['W10','VCC','Value, Cost, Competition: tiga strategi harga utama (customer value-based, cost-based, competition-based).'],
-['W10','Lima Orang Cari Barang Bagus','Line, Optional, Captive, By-product, Bundle: lima product mix pricing.'],
-['W10','Dia Suka Pakai Parfum, Gak Dibeli Ibu','Discount, Segmented, Psychological, Promotional, Geographical, Dynamic, International: tujuh penyesuaian harga.'],
-['W10','Lantai dan langit-langit','Lantai harga = biaya produk; langit-langit = persepsi nilai pelanggan.'],
-['W11','ASIE','Analisis kebutuhan, Sasaran saluran, Identifikasi alternatif, Evaluasi: empat langkah desain saluran.'],
-['W11','Semua, Sebagian, Sedikit','Intensive (semua outlet), Selective (sebagian perantara), Exclusive (sedikit dealer eksklusif).'],
-['W11','Satu, Banyak, Silang, Semua','Single, Multi (terpisah), Cross (dicampur), Omni (terintegrasi dan simultan).'],
-['W11','ACRA','Acquisition, Conversion, Retention, Advocacy: empat goal digital marketing.'],
-['W12','AIDA','Attention, Interest, Desire, Action: susunan pesan.'],
-['W12','5M','Mission, Money, Message, Media, Measurement: keputusan iklan.'],
-['W12','Push dorong, Pull tarik','Push mendorong lewat perantara; Pull menarik konsumen akhir yang menuntut perantara.'],
-['W12','Lasswell: 5 W','Who, says what, in which channel, to whom, with what effect.'],
-['W13','3 bangun, 3 bela','Memorable, Meaningful, Likable = membangun. Transferable, Adaptable, Protectable = defensif.'],
-['W13','Bawah ke atas','Salience → performance dan imagery → judgments dan feelings → resonance.'],
-['W13','Rumah satu nama vs banyak nama','Branded house = satu nama untuk semua; House of brands = tiap merek berdiri sendiri.'],
-['W13','Flanker, Sapi, Pintu, Menara','Flanker (pelindung), Cash cow, Low-end entry (pintu masuk), High-end prestige (menara citra).']
-];
-const jkg=document.getElementById('jkgrid');
-jkg.innerHTML=JK.map(j=>'<details open><summary><small>'+j[0]+'</small><b>'+esc(j[1])+'</b></summary><div class="mean">'+esc(j[2])+'</div></details>').join('');
-let jkTest=false;document.getElementById('jkt').addEventListener('click',e=>{jkTest=!jkTest;jkg.querySelectorAll('details').forEach(d=>d.open=!jkTest);e.target.textContent=jkTest?'Tampilkan semua':'Mode tes hafalan'});
+const JKH={"W08": "W08 · Services", "W10": "W10 · Price", "W11": "W11 · Place dan Digital", "W12": "W12 · Promotion (IMC)", "W13": "W13 · Branding"};
+const JKD=String.raw`W08|IHIP-N|Lima ciri jasa|Intangibility, Heterogeneity, Inseparability, Perishability, Non-ownership.;;Untuk tiap ciri, sebut juga cara menanganinya.|
+W08|4P + 3P|Bauran pemasaran jasa (7P)|4P: Product, Price, Place, Promotion.;;Tambahan 3P: Process, Physical environment, People.|
+W08|Dengar, Rancang, Sampaikan, Janjikan|Empat gap di sisi perusahaan|Dengar: gap 1, listening.;;Rancang: gap 2, design.;;Sampaikan: gap 3, delivery.;;Janjikan: gap 4, communications.|
+W08|Cek, Coba, Percaya|Tiga jenis atribut jasa|Search: bisa dicek sebelum membeli.;;Experience: baru terasa setelah mencoba.;;Credence: hanya bisa dipercaya, bahkan sesudah memakai.|
+W10|VCC|Tiga strategi harga utama|Value: customer value-based pricing.;;Cost: cost-based pricing.;;Competition: competition-based pricing.|
+W10|Lantai dan langit-langit|Batas bawah dan atas harga|Lantai harga adalah biaya produk.;;Langit-langit adalah persepsi nilai pelanggan.|Harga markup = unit cost ÷ (1 − return)
+W10|Lima Orang Cari Barang Bagus|Product mix pricing|Line, Optional, Captive, By-product, Bundle.;;Optional boleh dipilih, sedangkan captive wajib dipakai bersama produk utama.|
+W10|Dia Suka Pakai Parfum, Gak Dibeli Ibu|Tujuh penyesuaian harga|Discount, Segmented, Psychological, Promotional, Geographical, Dynamic, International.|
+W11|ASIE|Empat langkah desain saluran|Analisis kebutuhan pelanggan.;;Sasaran saluran.;;Identifikasi alternatif.;;Evaluasi alternatif.|
+W11|Semua, Sebagian, Sedikit|Intensitas distribusi|Intensive: semua outlet.;;Selective: sebagian perantara.;;Exclusive: sedikit dealer eksklusif.|
+W11|Satu, Banyak, Silang, Semua|Jenis saluran ganda|Single: satu saluran.;;Multi: banyak saluran yang terpisah.;;Cross: saluran dicampur.;;Omni: terintegrasi dan berjalan bersamaan.|
+W11|ACRA|Empat goal digital marketing|Acquisition, Conversion, Retention, Advocacy.|
+W12|AIDA|Menyusun pesan|Attention, Interest, Desire, Action.|
+W12|5M|Keputusan iklan|Mission, Money, Message, Media, Measurement.|
+W12|Push dorong, Pull tarik|Strategi promosi|Push mendorong produk lewat perantara.;;Pull menarik konsumen akhir, sehingga merekalah yang meminta produk ke perantara.|
+W12|Lasswell: 5 W|Model komunikasi|Who, says what, in which channel, to whom, with what effect.|
+W13|3 bangun, 3 bela|Enam kriteria brand element|Membangun: memorable, meaningful, likable.;;Bertahan: transferable, adaptable, protectable.|
+W13|Bawah ke atas|Piramida brand resonance|Dari dasar: salience.;;Lalu performance dan imagery.;;Lalu judgments dan feelings.;;Resonance di puncak.|
+W13|Rumah satu nama vs banyak nama|Arsitektur merek|Branded house: satu nama untuk semua produk.;;House of brands: tiap merek berdiri sendiri.|
+W13|Flanker, Sapi, Pintu, Menara|Peran merek dalam portofolio|Flanker melindungi merek utama.;;Cash cow menjadi sapi perah.;;Low-end entry menjadi pintu masuk pelanggan.;;High-end prestige menjadi menara citra.|`;
+const jkg=document.getElementById('jkgrid');{let last='';
+jkg.innerHTML=JKD.split('\n').map(l=>{const [w,t,u,p,r]=l.split('|');let h='';if(w!==last){last=w;h='<div class="jkh">'+JKH[w]+'</div>'}
+ return h+'<button type="button" class="jk"><b>'+t+'</b><span class="jm"><span class="ju">Dipakai untuk: '+u+'</span>'+p.split(';;').map(x=>'<span class="jp">'+x+'</span>').join('')+(r?'<span class="jr">'+r+'</span>':'')+'</span></button>'}).join('')}
+jkg.addEventListener('click',e=>{const c=e.target.closest('.jk');if(c)c.classList.toggle('open')});
+{const jt=document.getElementById('jkt');jt.setAttribute('aria-pressed','false');jt.addEventListener('click',()=>{const on=!jkg.classList.contains('test');jkg.classList.toggle('test',on);jt.setAttribute('aria-pressed',on);jt.textContent=on?'Tampilkan semua arti':'Mode tes hafalan';jkg.querySelectorAll('.jk').forEach(c=>c.classList.remove('open'))})}
+
 
 /* ---------- latihan cepat ---------- */
 const DR=[
@@ -849,7 +923,7 @@ const DR=[
 ['Merek berharga rendah menarik pelanggan masuk ke portofolio.','<b>Low-end entry-level brand</b> (peran dalam portofolio, W13).']
 ];
 const dr=document.getElementById('drill');
-dr.innerHTML=DR.map((d,i)=>'<details><summary><span>'+(i+1)+'.</span>'+esc(d[0])+'</summary><div class="ans2"><b>Jawaban:</b> '+d[1]+'</div></details>').join('');
+dr.innerHTML=DR.map((d,i)=>'<details><summary><span class="dn">'+(i+1)+'</span><span>'+esc(d[0])+'</span></summary><div class="ans2">'+d[1]+'</div></details>').join('');
 
 /* ---------- kasus ---------- */
 const kt=document.getElementById('ktab');
