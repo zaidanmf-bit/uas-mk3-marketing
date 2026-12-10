@@ -1198,5 +1198,14 @@ totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 .bmall li::before{content:counter(bm);width:24px;height:24px;border-radius:50%;background:var(--br);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;margin-top:4px}
 .bmall .bmgo{padding:2px 0;line-height:1.45}
 </style>
+<style id="totop-all">
+.totop{display:flex!important;align-items:center;justify-content:center;gap:6px;position:fixed;right:max(16px,env(safe-area-inset-right));bottom:24px;z-index:19;width:auto;height:46px;padding:0 16px 0 12px;border-radius:999px;border:2px solid var(--pan);background:var(--br);color:light-dark(#fff,#171513);font:inherit;font-size:14px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.28);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;cursor:pointer}
+.totop.up{opacity:1;pointer-events:auto;transform:none}
+.totop:active{transform:scale(.95)}
+.totop .tti{font-size:18px;line-height:1}
+@media(max-width:760px){.totop{right:12px;bottom:calc(84px + env(safe-area-inset-bottom));height:44px}}
+@media print{.totop{display:none!important}}
+</style>
+<script id="totop-all-js">(()=>{const b=document.getElementById('totop');if(!b)return;b.innerHTML='<span class="tti" aria-hidden="true">↑</span><span>Ke atas</span>';b.title='Kembali ke atas';const f=()=>b.classList.toggle('up',scrollY>400);addEventListener('scroll',f,{passive:true});addEventListener('hashchange',()=>setTimeout(f,50));f()})()</script>
 </body>
 </html>
